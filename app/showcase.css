@@ -1,7 +1,7 @@
 /* Reduced project previews, with all controls on the actual demo. */
 .preview{position:relative;overflow:hidden;border-radius:14px;isolation:isolate;container-type:inline-size;aspect-ratio:1.32;display:grid;place-items:center}
 .project-0{background:#b5c3ac}
-.project-1{background:#cdac8d}
+.project-2{background:#cdac8d}
 .preview:before{content:'';position:absolute;inset:0;background:linear-gradient(140deg,#ffffff36,transparent 55%,#241c1719)}
 .browser{position:relative;width:86%;border-radius:1.75cqw;overflow:hidden;box-shadow:0 1cqw 1cqw #17221e12,0 3.8cqw 5cqw #17221e33;transform:translateY(.8cqw);transition:transform .4s cubic-bezier(.19,.74,.33,1);pointer-events:none}
 article:hover .browser{transform:translateY(-.2cqw) scale(1.038)}

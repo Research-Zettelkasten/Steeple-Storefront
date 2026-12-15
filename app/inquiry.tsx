@@ -64,6 +64,7 @@ export default function Inquiry({initial,close,estimate,reloadRates}:{initial:st
         <p>Tell us what you’re working on and how to reach you.</p>
         {quote&&totals&&<div className="attached-quote">
           <strong>{rateLabels[quote.options.plan]}</strong>
+          <span>{totals.pageSummary}</span>
           <span>{totals.items.slice(1).map(i=>i.name).join(' · ')}</span>
           <span>Build from {dollars(totals.build)} · {totals.monthly ? dollars(totals.monthly)+'/mo optional care' : 'Optional care not selected'}</span>
           <small>{upkeepNotice} {upkeepTerms}</small>

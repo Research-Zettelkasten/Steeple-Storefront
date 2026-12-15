@@ -1,1 +1,1 @@
-export const interests = ['Church website', 'Business website', 'Staff portal', 'Online booking', 'Product builder', 'Something else'] as const
+export const interests = ['Church website', 'Business website', 'Staff portal', 'Event calendar', 'First visit planner', 'Volunteer sign-up', 'Online booking', 'Product builder', 'Homepage editor', 'Something else'] as const

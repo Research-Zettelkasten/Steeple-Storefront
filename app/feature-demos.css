@@ -1,0 +1,101 @@
+.work-title{gap:2rem}
+.demo-filters{display:flex;align-items:center;gap:clamp(1rem,2vw,2rem);margin-left:auto}
+.demo-filters button{padding:.65rem 0;border-bottom:2px solid transparent;color:#484e47;font-size:1rem;letter-spacing:-.025em}
+.demo-filters [aria-pressed=true],.demo-filters button:hover{color:#b7310f;border-color:var(--accent)}
+.grid article{display:flex;flex-direction:column}
+.grid .caption{display:flex;flex-direction:column;flex:1}
+.grid .caption p{margin-bottom:1rem}
+.grid .caption .try{margin-top:auto}
+.project-1{background:#aec5d3}
+.project-3{background:#c5b7a8}
+.project-4{background:#e6b598}
+.project-5{background:#bac6aa}
+.sample-salon{background:#f5f2ea;color:#293944}
+.mini-split,.mini-bake{display:grid;grid-template-columns:1fr 1fr;height:42.5cqw;overflow:hidden}
+.mini-split img,.mini-bake img{width:100%;height:100%;object-fit:cover;min-width:0;min-height:0}
+.mini-split>div,.mini-bake>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:3.5cqw;gap:2cqw;min-width:0;min-height:0}
+.mini-split strong,.mini-bake strong{font:4.9cqw/1 var(--serif);letter-spacing:-.055em}
+.mini-split small,.mini-bake small{font-size:2cqw}
+.mini-split em,.mock-shift b{padding:1.3cqw 2.7cqw;color:white;background:#263c50;font-size:1.8cqw;font-style:normal;border-radius:.75cqw}
+.mini-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.85cqw;width:100%;margin-block:1.3cqw}
+.mini-slots b{font-size:1.8cqw;border:1px solid #d1d4d4;padding:1.25cqw .4cqw;text-align:center;border-radius:.65cqw}
+.mini-slots b:is(:first-child,:nth-child(5)){background:#c4d5dd}
+.sample-serve{background:#fffef8;color:#293c2a}
+.mini-serve{height:29cqw;display:flex;align-items:center;background:linear-gradient(90deg,#261d0cbb,transparent 96%),url('/assets/serve.webp') center 57%/cover;color:#fff;padding:4cqw;font:5cqw/.98 var(--serif);letter-spacing:-.05em}
+.mock-shift{display:flex;align-items:center;font-weight:700;font-size:2.35cqw;gap:3cqw;padding:4.3cqw 4cqw}
+.mock-shift span{font-weight:400;font-size:1.95cqw;margin-left:auto}
+.mock-shift b{background:#355038;border-radius:3cqw}
+.sample-editor{background:#fcf6ec;color:#4a2e25}
+.sample-editor .mock-nav{background:#fff;font:700 2.7cqw 'DM Sans';letter-spacing:-.03em}
+.sample-editor .mock-nav b{background:#983823}
+.mini-bake{grid-template-columns:39% 61%}
+.mini-bake>div:first-child{background:#f1eee8;gap:2.3cqw}
+.mini-bake>div:last-child{padding:0;gap:0;align-items:center;text-align:center}
+.mini-bake span{font-size:1.9cqw;display:block;background:#fff;padding:1.4cqw;border:1px solid #ddd;border-radius:.6cqw;width:100%}
+.mini-bake img{height:25cqw}
+.mini-bake strong{font-size:4.7cqw;padding:4cqw;color:#7d3219}
+.palette{display:flex;gap:1cqw}
+.palette b{width:3cqw;height:3cqw;border-radius:50%;background:#984124}
+.palette b:nth-child(2){background:#435335}
+.palette b:nth-child(3){background:#31466c}
+.sample-visit{background:#f7f5e9;color:#224232}
+.sample-visit strong{font-size:5.85cqw}
+.sample-visit em{border-radius:6cqw;background:#234532}
+.booking-demo,.editor-demo,.visit-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.55rem;align-items:start}
+.demo-image{border-radius:12px;color:#fff;display:flex;flex-direction:column;gap:.48rem;padding:1.5rem;justify-content:flex-end;min-height:9.25rem}
+.demo-image h3{font-size:1.85rem}
+.salon-photo{align-self:stretch;background:linear-gradient(0deg,#180d07ee,transparent 78%),url('/assets/salon.webp') 48% 54%/cover}
+.serve-photo{background:linear-gradient(90deg,#172211e0,#17221124),url('/assets/serve.webp') center 50%/cover}
+.visit-photo{background:linear-gradient(0deg,#0e1c10d4,transparent),url('/assets/entrance.webp') center 55%/cover}
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.42rem;margin-top:.5rem}
+.slot-grid button,.shift button,.view-toggle button{display:grid;place-items:center;min-height:42px;border:1px solid #c8c8bd;border-radius:8px;font-size:.9rem;font-weight:700;background:white}
+.slot-grid button:hover,.shift button:enabled:hover,.view-toggle button:hover{border-color:var(--ink)}
+.slot-grid [aria-pressed=true],.view-toggle [aria-pressed=true],.shift button:enabled{background:#213a2c;color:white;border-color:#213a2c}
+.booking-demo button:disabled,.shift button:disabled,.editor-demo button:disabled{cursor:not-allowed;opacity:.5}
+.demo-result{display:grid;justify-items:center;gap:.9rem;padding:2rem 1rem;border-radius:14px;text-align:center;background:#e1ecde;color:#22392a}
+.mini-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.25rem;margin-top:.5rem}
+.shift{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) 5rem;gap:1.2rem;align-items:center;padding:1.05rem 0;border-bottom:1px solid var(--rule)}
+.shift small,.shift-summary small,.editor-demo small{display:block;color:var(--muted);font-size:.91rem;margin-top:.15rem}
+.shift progress{accent-color:#426747;width:100%;height:.85rem}
+.shift button{border-radius:2rem}
+.shift-summary{margin-top:1.1rem;display:flex;gap:.75rem;align-items:baseline}
+.shift-summary svg{align-self:flex-start;margin-top:3px}
+.bakery-page{background:#fff7ec;text-align:center;overflow:hidden;overflow-wrap:anywhere;border:1px solid #e2d6c9;border-radius:12px;margin:.75rem 0}
+.bakery-page img{height:8.5rem;width:100%;object-fit:cover;object-position:center 63%}
+.bakery-page>div{color:#fff;padding:.55rem;font-size:.91rem}
+.bakery-page h3{font-size:1.85rem;margin:1rem}
+.bakery-page p{font-size:.95rem;margin:0 1rem 1.1rem}
+.view-toggle{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.visit-option{display:flex;align-items:center;gap:.65rem;font-size:1rem;cursor:pointer}
+.visit-option input{width:20px;height:20px;accent-color:#244333;margin:0}
+.visit-demo ol{list-style:none;margin:1rem 0 0;padding:0}
+.visit-demo li{display:flex;gap:.85rem;align-items:flex-start;padding:.75rem 0;border-top:1px solid var(--rule)}
+.visit-demo li svg{margin-top:.22rem;color:var(--accent)}
+.visit-demo li p{font-size:.97rem;margin-top:.15rem}
+.visit-demo .reset{color:#ad3414;font-weight:700}
+@media(max-width:920px){
+  .work-title{gap:1rem;flex-wrap:wrap}
+  .demo-filters{gap:1rem}
+  .grid .caption h3{font-size:1.38rem}
+  .demo-filters button{font-size:.9rem}
+}
+@media(max-width:800px){
+  .demo-filters{order:3;width:100%;gap:1.5rem}
+}
+@media(max-width:740px){
+  .grid .caption h3{font-size:1.82rem}
+  .demo-filters{gap:.95rem}
+  .demo-filters button{font-size:clamp(.855rem,3.8vw,1rem)}
+  .work-title{row-gap:.7rem}
+  .booking-demo,.editor-demo,.visit-demo{grid-template-columns:minmax(0,1fr);gap:1.1rem}
+  .salon-photo{min-height:8.6rem;padding:1rem;gap:.3rem}
+  .visit-photo{min-height:7rem}
+  .demo-image h3{font-size:1.52rem}
+  .shift{grid-template-columns:1fr 4.25rem;gap:.25rem 1rem}
+  .shift-count{display:flex;gap:.75rem;align-items:center}
+  .shift-count small{white-space:nowrap}
+  .shift-count progress{max-width:6rem}
+  .shift button{grid-column:2;grid-row:1/3}
+  .slot-grid button{font-size:.825rem}
+  .editor-demo .bakery-page img{height:6rem}
+}

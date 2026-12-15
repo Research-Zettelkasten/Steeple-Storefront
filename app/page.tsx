@@ -34,6 +34,7 @@ const faqs = [
 
 type Panel = number | 'inquiry' | null
 export default function Home() {
+  const [audience,setAudience] = useState('All demos')
   const [list,setList] = useState(false)
   const [menu,setMenu] = useState(false)
   const [panel,setPanel] = useState<Panel>(null)
@@ -75,7 +76,7 @@ export default function Home() {
       <div className="wrap bar">
         <Brand/>
         <nav aria-label="Main" id="links" className={menu?'expanded':''}>
-          <a href="#work">Our work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a>
+          <a href="#work">Demos</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a>
           <button className="btn menu-contact" onClick={()=>begin()}><Mail size={17}/>Start a project</button>
         </nav>
         <button onClick={()=>begin()} className="btn nav-cta"><Mail size={18} strokeWidth={1.8}/>Start a project</button>
@@ -90,7 +91,7 @@ export default function Home() {
             <h1 id="headline">Websites with<br/><i>local roots.</i></h1>
             <p>Custom websites and web apps for churches and small businesses, built right here in South Georgia.</p>
             <div className="actions">
-              <a className="btn bright" href="#work">View our work</a>
+              <a className="btn bright" href="#work">Try the demos</a>
               <a className="text-link" href="#services">Our services</a>
             </div>
           </div>
@@ -99,14 +100,17 @@ export default function Home() {
       </section>
       <section className="wrap work section" id="work">
         <div className="work-title">
-          <h2>Selected work<span>.</span></h2>
+          <h2>Feature demos<span>.</span></h2>
+          <div className="demo-filters" role="group" aria-label="Filter feature demos">
+            {['All demos','Churches','Small businesses'].map(name=><button key={name} aria-pressed={audience===name} onClick={()=>setAudience(name)}>{name}</button>)}
+          </div>
           <div className="switch" role="group" aria-label="Portfolio layout">
             <button title="Grid view" aria-label="Grid view" aria-pressed={!list} onClick={()=>setList(false)}><LayoutGrid size={19}/></button>
             <button title="List view" aria-label="List view" aria-pressed={list} onClick={()=>setList(true)}><List size={21}/></button>
           </div>
         </div>
         <div className={'projects '+(list?'list':'grid')}>
-          {projects.map((p,i)=><article key={p.name}>
+          {projects.map((p,i)=>audience!=='All demos'&&p.audience!==audience?null:<article key={p.name}>
             <Preview index={i}/>
             <div className="caption">
               <div className="small">{p.category}</div>
@@ -116,7 +120,7 @@ export default function Home() {
             </div>
           </article>)}
         </div>
-        <p className="disclosure">These interactive examples use sample content and illustrative images. Changes stay in the demo.</p>
+        <p className="disclosure">Try as many features as you like. These examples use sample content, and changes stay in the demo.</p>
       </section>
       <section id="services" className="service-section section">
         <div className="wrap split">

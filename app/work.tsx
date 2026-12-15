@@ -1,9 +1,15 @@
 import { useState } from 'react'
 import { Check, Church, CalendarDays, BookOpen, RotateCcw } from 'lucide-react'
 
+import { Booking, BookingPreview, SignupPreview, VolunteerSignup, VisitPlanner, VisitPreview, EditorPreview, PageEditor } from './feature-demos'
+
 export const projects = [
-  {name: 'Church Event Calendar', category:'Church website', interest:'Church website', summary:'One calendar for the staff who update it and the families making Sunday plans.', explanation:'Edit a sample event as a staff member and see what a visitor would find on the church calendar.'},
-  {name: 'Custom Bible Builder', category:'Product builder concept', interest:'Product builder', summary:'A custom Bible preview that lets customers try a leather color and add their name.', explanation:'Choose a cover, try a foil finish and add a name. This concept uses a sample binding to preview the options.'},
+  {name:'Church Event Calendar', audience:'Churches', category:'Event publishing', interest:'Event calendar', preview:ChurchPreview, demo:Calendar, summary:'Update a church event once and see the details change on the visitor calendar.', explanation:'Edit a sample event as a staff member and see what a visitor would find on the church calendar.'},
+  {name:'Appointment Booking', audience:'Small businesses', category:'Online scheduling', interest:'Online booking', preview:BookingPreview, demo:Booking, summary:'Choose a service, see available times and reschedule a sample salon appointment.', explanation:'Try a reservation at a sample salon. Each service has its own duration and price. No appointment will be made.'},
+  {name:'Custom Bible Builder', audience:'Small businesses', category:'Product builder concept', interest:'Product builder', preview:BindingPreview, demo:Binding, summary:'Try different leather colors and foil finishes, then preview a name on the cover.', explanation:'Choose a cover, try a foil finish and add a name. This concept uses a sample binding to preview the options.'},
+  {name:'Volunteer Sign-Up', audience:'Churches', category:'Team scheduling', interest:'Volunteer sign-up', preview:SignupPreview, demo:VolunteerSignup, summary:'Fill shifts for a community food drive and watch the remaining openings update.', explanation:'Join or leave a sample shift. Full shifts close automatically, and your choices build a personal schedule.'},
+  {name:'Homepage Editor', audience:'Small businesses', category:'Content management', interest:'Homepage editor', preview:EditorPreview, demo:PageEditor, summary:'Update hours and specials for a bakery. Compare the draft to the current homepage before publishing.', explanation:'Change the text or accent color, compare the two versions, then publish your draft inside the demo.'},
+  {name:'First Visit Planner', audience:'Churches', category:'Guest welcome', interest:'First visit planner', preview:VisitPreview, demo:VisitPlanner, summary:'Give guests a Sunday plan with arrival times, family check-in and step-free directions.', explanation:'Choose what your visit needs and save a personalized plan. All directions are for a fictional church.'},
 ]
 
 function ChurchPreview() {
@@ -23,7 +29,7 @@ function BindingPreview() {
   </div>
 }
 export function Preview({index}:{index:number}) {
-  const Widget = [ChurchPreview,BindingPreview][index]
+  const Widget = projects[index].preview
   return <div aria-hidden="true" className={'preview project-'+index}>
     <div className="browser"><div className="chrome"><b/><b/><b/></div><Widget/></div>
   </div>
@@ -80,7 +86,7 @@ function Binding() {
 export function Demo({index,start}:{index:number,start:()=>void}) {
   const [version,reset]=useState(0)
   const p=projects[index]
-  const Widget = [Calendar,Binding][index]
+  const Widget = p.demo
   return <>
     <div className="eyebrow">{p.category}</div>
     <h2 id="dialog-title" tabIndex={-1}>{p.name}</h2>

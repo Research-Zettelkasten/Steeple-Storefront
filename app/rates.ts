@@ -12,6 +12,7 @@ export type PriceKey = keyof Rates
 export const rateKeys = Object.keys(defaults) as PriceKey[]
 export const plans = ['essentials','editable','custom'] as const
 export type Plan = typeof plans[number]
+export const includedPages:Record<Plan,number> = { essentials:5, editable:8, custom:10 }
 
 export const rateLabels:Record<PriceKey,string> = {
   essentials:'Essential website',
@@ -35,14 +36,16 @@ export function calculate({options, rates}: Pick<Estimate,'options'|'rates'>) {
   if(options.booking) items.push({name:rateLabels.booking,price:rates.booking})
   const build = items.reduce((total,item)=>total+item.price,0)
   const monthly = options.care ? rates.care : 0
-  return {items,build,monthly}
+  const totalPages = includedPages[options.plan] + options.pages
+  const pageSummary = 'Up to '+totalPages+' pages total'+(options.plan==='custom'?' with dropdown navigation':'')
+  return {items,build,monthly,pageSummary}
 }
 export const upkeepNotice = 'Some features, such as staff logins and forms that save submissions, require a monthly upkeep fee.'
 export const upkeepTerms = 'We’ll list that fee separately in your quote, even if you skip optional site care.'
 
 export function summarize(estimate: Estimate) {
-  const {items,build,monthly} = calculate(estimate)
-  return ['Preliminary estimate', ...items.map(item=>item.name+' — '+dollars(item.price)),
+  const {items,build,monthly,pageSummary} = calculate(estimate)
+  return ['Preliminary estimate', pageSummary, ...items.map(item=>item.name+' — '+dollars(item.price)),
     'One-time build from '+dollars(build),
     monthly ? 'Optional site care at '+dollars(monthly)+'/month' : 'Optional site care not selected',
     upkeepNotice, upkeepTerms,

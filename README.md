@@ -2,7 +2,7 @@
 
 Website for a South Georgia web development studio serving churches and small businesses.
 
-- Interactive church event editor and custom Bible cover preview
+- Six interactive demos covering a church event calendar, appointment booking, custom Bible covers, volunteer sign-ups, homepage editing and a first visit planner
 - Configurable pricing with separate estimates for the build, optional care and any required feature upkeep
 - Downloadable project briefs and server-validated quote requests
 

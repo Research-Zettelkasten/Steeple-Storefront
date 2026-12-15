@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Check, Minus, Plus, Settings2, RotateCcw, X, PencilLine, PanelsTopLeft, Blocks } from 'lucide-react'
-import { upkeepNotice, upkeepTerms, defaults, dollars, calculate, initialOptions, maxPages, plans, rateKeys, rateLabels, ratesError, type Estimate, type Options, type RateSheet, type Rates } from './rates'
+import { includedPages, upkeepNotice, upkeepTerms, defaults, dollars, calculate, initialOptions, maxPages, plans, rateKeys, rateLabels, ratesError, type Estimate, type Options, type RateSheet, type Rates } from './rates'
 
 type Sheet = RateSheet & {admin:boolean}
 const features = {
-  essentials: {Icon:PanelsTopLeft, details:'Up to 5 pages, a contact form and basic search setup. You provide the text and photos.'},
-  editable: {Icon:PencilLine, details:'Up to 8 pages with the essentials, a staff editor, an events calendar and a walkthrough.'},
-  custom: {Icon:Blocks, details:'The editable site plus one custom tool, such as a product preview or an event registration form.'},
+  essentials: {Icon:PanelsTopLeft, details:`Up to ${includedPages.essentials} pages, a contact form and basic search setup. You provide the text and photos.`},
+  editable: {Icon:PencilLine, details:`Up to ${includedPages.editable} pages with the essentials, a staff editor, an events calendar and a walkthrough.`},
+  custom: {Icon:Blocks, details:`Up to ${includedPages.custom} pages with dropdown menus, all staff editing features and one custom tool. Subpages count toward the total.`},
 }
 
 export async function readRates():Promise<Sheet>{
@@ -99,11 +99,11 @@ export default function Pricing({begin,sun,refresh}:{begin:(estimate:Estimate)=>
             const {Icon,details}=features[plan]
             const selected=options.plan===plan
             return <label key={plan} className={'package'+(selected?' chosen':'')}>
-              <input type="radio" name="website-package" value={plan} aria-label={rateLabels[plan]} checked={selected} onChange={()=>pick({...options,plan})}/>
+              <input type="radio" name="website-package" value={plan} aria-label={rateLabels[plan]} aria-describedby={plan+'-details'} checked={selected} onChange={()=>pick({...options,plan})}/>
               <span className="plan-top"><Icon size={23} strokeWidth={1.65}/><span className="radio-indicator">{selected&&<Check size={15} strokeWidth={2.7}/>}</span></span>
               <span className="plan-name">{rateLabels[plan]}</span>
               <span className="plan-cost">From <strong>{dollars(rates[plan])}</strong></span>
-              <span className="plan-detail">{details}</span>
+              <span className="plan-detail" id={plan+'-details'}>{details}</span>
             </label>
           })}
         </fieldset>
@@ -132,6 +132,7 @@ export default function Pricing({begin,sun,refresh}:{begin:(estimate:Estimate)=>
               <div className="small">Your estimate</div>
               <div className="one-time"><strong>{dollars(totals.build)}</strong><span>starting build cost</span></div>
               <div className="itemized">
+                <div>{totals.pageSummary}</div>
                 {totals.items.map(item=><div key={item.name}><span>{item.name}</span><b>{dollars(item.price)}</b></div>)}
                 <div><span>Optional site care</span><b>{options.care?dollars(totals.monthly)+'/mo':'Not selected'}</b></div>
               </div>
