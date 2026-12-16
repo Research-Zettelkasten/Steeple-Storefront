@@ -8,8 +8,9 @@ import { setEnvironmentContext } from '@netlify/blobs'
 import { BlobsServer } from '@netlify/blobs/server'
 import { defaults } from '../../app/rates.ts'
 import inquiry from '../functions/inquiry.mjs'
-import { storeFor } from '../lib/studio.mjs'
+import { readSheet, storeFor } from '../lib/studio.mjs'
 
+let initialRevision
 const prod = { deploy: { context: 'production', id: 'release' } }
 const preview = { deploy: { context: 'deploy-preview', id: 'sample' } }
 const dir = await mkdtemp(join(tmpdir(), 'netlify-inquiry-'))
@@ -19,6 +20,7 @@ const server = new BlobsServer({ directory: dir, token, logger() {} })
 before(async () => {
   const { address } = await server.start()
   setEnvironmentContext({ siteID: 'sample', token, edgeURL: address, uncachedEdgeURL: address })
+  initialRevision = (await readSheet(prod)).revision
 })
 after(async () => {
   await server.stop()
@@ -30,7 +32,7 @@ function brief() {
     id: randomUUID(), name: ' Test ', email: 'CONTACT@example.com', organization: '',
     interests: ['Volunteer sign-up', 'Homepage editor', 'Volunteer sign-up'], fax: '',
     notes: 'Sample request',
-    estimate: { revision: 'initial', options: { plan: 'custom', pages: 1, booking: true, care: true } }
+    estimate: { revision: initialRevision, options: { plan: 'custom', pages: 1, booking: true, care: true } }
   }
 }
 function send(data, context = prod, extras = {}) {

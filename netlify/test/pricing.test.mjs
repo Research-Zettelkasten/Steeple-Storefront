@@ -41,9 +41,17 @@ test('Netlify studio login, private price updates, revision checks and session i
   globalThis.Netlify = { env: { get: name => process.env[name] } }
   assert.equal((await signin({ key })).status, 403)
   const initial = await get()
-  assert.deepEqual(initial, { revision: 'initial', rates: defaults, admin: false })
+  assert.deepEqual(initial.rates, defaults)
+  assert.equal(initial.admin, false)
+  const priceSheet = { ...defaults, custom: 2800 }
+  globalThis.Netlify.env.get = name => name === 'STUDIO_PRICES' ? JSON.stringify(priceSheet) : process.env[name]
+  const custom = await get()
+  assert.deepEqual(custom.rates, priceSheet)
+  assert.notEqual(initial.revision, custom.revision)
+  assert.equal((await get()).revision, custom.revision)
+  assert.deepEqual(await get({ ...context, deploy: { context: 'deploy-preview', id: 'pr' } }), initial)
   globalThis.Netlify.env.get = name => name === 'STUDIO_ADMIN_KEY' ? key : process.env[name]
-  assert.equal((await put('initial', defaults)).status, 403)
+  assert.equal((await put(initial.revision, defaults)).status, 403)
   assert.equal((await signin({ key: 'test' })).status, 403)
   assert.equal((await signin({ key }, 'https://other.example')).status, 403)
   const access = await signin({ key })
@@ -51,19 +59,19 @@ test('Netlify studio login, private price updates, revision checks and session i
   assert.match(access.headers.get('set-cookie'), /HttpOnly; Secure; SameSite=Strict/)
   cookie = access.headers.get('set-cookie').split(';')[0].split('=')[1]
   assert.equal((await get()).admin, true)
-  assert.equal((await put('initial', { ...defaults, care: 0 })).status, 400)
+  assert.equal((await put(initial.revision, { ...defaults, care: 0 })).status, 400)
   const rates = { ...defaults, page: 110 }
-  const saved = await put('initial', rates)
+  const saved = await put(initial.revision, rates)
   assert.equal(saved.status, 200)
   const updated = await get()
   assert.deepEqual(updated.rates, rates)
-  assert.notEqual(updated.revision, 'initial')
-  assert.equal((await put('initial', defaults)).status, 409)
+  assert.notEqual(updated.revision, initial.revision)
+  assert.equal((await put(initial.revision, defaults)).status, 409)
   assert.equal((await put(updated.revision, defaults)).status, 200)
   assert.deepEqual((await get()).rates, defaults)
   const preview = { ...context, deploy: { id: 'pr', context: 'deploy-preview' } }
   assert.deepEqual(await get(preview), initial)
-  assert.equal((await put('initial', defaults, preview)).status, 403)
+  assert.equal((await put(initial.revision, defaults, preview)).status, 403)
   assert.equal((await get({ ...context, deploy: { ...context.deploy, id: 'v2' } })).admin, false)
   assert.match((await signin({ action: 'logout' })).headers.get('set-cookie'), /Max-Age=0/)
   cookie = cookie.slice(0, -2)

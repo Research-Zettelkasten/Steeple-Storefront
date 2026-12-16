@@ -19,9 +19,17 @@ netlify build --offline
 netlify dev --offline
 ```
 
-Production access and storage
+### Change the public prices
 
-- For owner price editing, set `STUDIO_ADMIN_KEY` to a unique, randomly generated value of at least 24 characters. Use the Netlify project's environment variables, limited to production, with Functions access. Redeploy after changing the key. Keep it out of source control and client bundles.
+Edit the production variable `STUDIO_PRICES` in the Netlify project under **Environment variables**. Use all six prices in whole US dollars, then deploy the project again. Only the numbers are public. If this setting is absent or invalid, the calculator uses the default rates in `app/rates.ts`.
+
+```json
+{"essentials":795,"editable":1395,"custom":2495,"page":100,"booking":175,"care":49}
+```
+
+### Optional in-page editor and private storage
+
+- For installations with a Functions-only secret, changes made in the editor take priority over `STUDIO_PRICES`. For owner price editing, set `STUDIO_ADMIN_KEY` to a unique, randomly generated value of at least 24 characters. Use the Netlify project's environment variables, limited to production and the Functions scope. Redeploy after changing the key. Keep it out of source control and client bundles.
 - Open `/studio` on the production site and sign in with the key. Select **Edit prices** under Pricing. Revisit `/studio` to sign out. Sessions expire after four hours or when the deployment changes. Previews and local development do not accept owner logins.
 - View individual briefs in the Netlify dashboard under **Data & Storage → Blobs → project-requests**. Each JSON file holds a submitted brief and any server-calculated estimate. The site does not send notification emails.
 - Prices use the separate `studio-pricing` store. Previews use their own stores. Existing data from the original host stays there.

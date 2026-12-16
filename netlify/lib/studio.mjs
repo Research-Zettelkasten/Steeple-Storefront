@@ -1,5 +1,5 @@
 import { getStore } from '@netlify/blobs'
-import { createHmac, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { z } from 'zod'
 import { defaults, rateKeys, ratesError } from '../../app/rates.ts'
 
@@ -16,8 +16,21 @@ export function storeFor(context, name) {
 
 export async function readSheet(context) {
   const result = await storeFor(context, 'studio-pricing').getWithMetadata('prices.json', { type: 'json' })
-  if (!result) return { revision: 'initial', rates: defaults }
-  return { ...sheetSchema.parse(result.data), etag: result.etag }
+  if (result) return { ...sheetSchema.parse(result.data), etag: result.etag }
+
+  // These rates are public. Netlify dashboard edits take effect on the next production deploy.
+  const configured = context.deploy.context === 'production'
+    ? globalThis.Netlify?.env.get('STUDIO_PRICES') : undefined
+  let rates = defaults
+  if (configured) {
+    try {
+      rates = ratesSchema.parse(JSON.parse(configured))
+    } catch {
+      console.error('Invalid STUDIO_PRICES. Using the published default rates.')
+    }
+  }
+  const revision = createHash('sha256').update(JSON.stringify(rates)).digest('base64url')
+  return { revision, rates }
 }
 
 export const privateHeaders = {
