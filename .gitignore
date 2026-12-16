@@ -43,3 +43,8 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+# Netlify build and local emulation
+.netlify/
+/netlify/dist/
+/netlify/node_modules/

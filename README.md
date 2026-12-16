@@ -6,15 +6,38 @@ Website for a South Georgia web development studio serving churches and small bu
 - Configurable pricing with separate estimates for the build, optional care and any required feature upkeep
 - Downloadable project briefs and server-validated quote requests
 
-## Running locally
+## Netlify
+
+Netlify uses the root `netlify.toml` and the smaller dependency set in `netlify/`. The build prerenders the shared React homepage and uses the same styles, demos, public assets and price calculator. The `netlify/dist` folder alone lacks the functions needed for estimates and inquiries.
+
+To run locally, use Node 24 and the Netlify CLI. Run the following from the repository root.
+
+```sh
+npm ci --prefix netlify
+npm test --prefix netlify
+netlify build --offline
+netlify dev --offline
+```
+
+Production access and storage
+
+- For owner price editing, set `STUDIO_ADMIN_KEY` to a unique, randomly generated value of at least 24 characters. Use the Netlify project's environment variables, limited to production, with Functions access. Redeploy after changing the key. Keep it out of source control and client bundles.
+- Open `/studio` on the production site and sign in with the key. Select **Edit prices** under Pricing. Revisit `/studio` to sign out. Sessions expire after four hours or when the deployment changes. Previews and local development do not accept owner logins.
+- View individual briefs in the Netlify dashboard under **Data & Storage → Blobs → project-requests**. Each JSON file holds a submitted brief and any server-calculated estimate. The site does not send notification emails.
+- Prices use the separate `studio-pricing` store. Previews use their own stores. Existing data from the original host stays there.
+- For automatic Git deploys, link this repository to the Netlify project and select `main` as the production branch. For a manual deploy, use the repository root with the Netlify build settings in source control.
+
+## Original host
+
+### Running locally
 
 Use Node.js 22.13 or newer. Run `npm ci` and `npm run build`. Apply both SQL files in `drizzle/` in order to a fresh local D1 database using the migration command below. Then run `npm run dev`.
 
-## Production configuration
+### Production configuration
 
 The D1 binding is `DB`. Configure `PRICING_OWNER_EMAIL` as a server-side secret for the owner’s authenticated account. The first successful price edit associates that account’s site-specific user ID with the rates. Use a trusted identity provider that sets the authenticated user headers and strips untrusted copies before the request reaches the worker.
 
-This source snapshot excludes production records, secrets, and the private hosting project ID. GitHub pushes do not automatically deploy the site.
+This source snapshot excludes production records, secrets, and the private hosting project ID. GitHub pushes do not update the original hosted preview.
 
 ## Framework notes
 
